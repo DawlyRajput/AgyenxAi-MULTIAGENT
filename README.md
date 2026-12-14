@@ -1,29 +1,29 @@
 # Multi-Agent AI Assistant
 
-An intelligent, full-stack AI platform powered by **MERN Stack, LangGraph, LangChain, and RAG**, featuring specialized AI agents for coding, web search, document analysis, presentation generation, and vision-based tasks.
+An intelligent, full-stack AI platform built entirely with **JavaScript, MERN Stack, LangChain.js, and LangGraph.js**. Features specialized AI agents for coding, web search, document analysis, presentation generation, and vision-based tasks.
 
 ## Overview
 
-Multi-Agent AI Assistant is an AI-powered platform that uses multiple specialized agents to handle different types of user queries and tasks.
+Multi-Agent AI Assistant is an AI-powered platform that uses multiple specialized agents to handle different user queries and tasks.
 
-Instead of relying on a single AI model, the platform uses LangGraph to coordinate multiple agents, intelligently route requests, and execute appropriate tools.
+Built a JavaScript-based backend, the platform uses LangGraph.js for agent orchestration and LangChain.js for LLM integration, retrieval, and tool execution.
 
-Users can interact with AI, generate code, search the web, upload documents, ask questions about files, generate presentations, and analyze images through a unified interface.
+Users can interact with AI, generate and debug code, search the web, upload documents, ask questions about files, generate presentations, and analyze images through a unified interface.
 
 ## Key Features
 
 - **Multi-Agent Architecture:** Specialized agents for general chat, coding, web search, document analysis, presentations, and vision.
-- **Intelligent Agent Routing:** LangGraph-based orchestration to select appropriate agents based on user queries.
+- **Intelligent Agent Routing:** LangGraph.js-based orchestration for dynamic query routing.
 - **AI Coding Assistant:** Generate, explain, debug, and improve code.
-- **RAG Pipeline:** Context-aware document question answering using vector embeddings and semantic search.
+- **RAG Pipeline:** Context-aware document question answering using embeddings and semantic search.
 - **Vector Search:** Qdrant integration for storing and retrieving document embeddings.
-- **Document Processing:** Upload, process, and analyze user documents.
-- **AI Tool Calling:** Execute external tools through agent-driven workflows.
-- **Streaming Responses:** Display AI responses in real time.
-- **Authentication:** Secure user authentication using JWT.
-- **Redis Caching:** Improve response performance and reduce repeated processing.
-- **Responsive Interface:** Interactive frontend with Redux Toolkit for state management.
-- **Containerized Deployment:** Docker-based application packaging and AWS deployment support.
+- **Document Processing:** Upload, process, and analyze documents.
+- **AI Tool Calling:** Execute tools through specialized agents.
+- **Streaming Responses:** Receive AI responses in real time.
+- **Authentication:** Secure JWT-based authentication.
+- **Redis Caching:** Improve application performance.
+- **Responsive Interface:** React frontend with Redux Toolkit.
+- **Containerization:** Docker-based application packaging and deployment.
 
 ## Tech Stack
 
@@ -31,8 +31,9 @@ Users can interact with AI, generate code, search the web, upload documents, ask
 |---|---|
 | Frontend | React.js, Redux Toolkit |
 | Backend | Node.js, Express.js |
+| Language | JavaScript |
 | Database | MongoDB |
-| AI Frameworks | LangChain, LangGraph |
+| AI Frameworks | LangChain.js, LangGraph.js |
 | AI Architecture | Multi-Agent System, RAG |
 | Vector Database | Qdrant |
 | Caching | Redis |
@@ -42,83 +43,61 @@ Users can interact with AI, generate code, search the web, upload documents, ask
 
 ## System Architecture
 
-The application follows a modular, service-oriented architecture.
+The application follows a modular backend architecture with AI workflows integrated directly into the Node.js backend.
 
 ```text
-                USER
-                  |
-                  v
-          React Frontend
-                  |
-                  v
-          Express API Server
-                  |
-          Authentication
-                  |
-                  v
-          AI Orchestration
-             LangGraph
-                  |
-       +----------+----------+
-       |          |          |
-       v          v          v
-   Coding     Web Search   Document
-    Agent       Agent       Agent
-       |          |          |
-       +----------+----------+
-                  |
-       +----------+----------+
-       |                     |
-       v                     v
- Presentation Agent     Vision Agent
-       |                     |
-       +----------+----------+
-                  |
-                  v
-            LangChain
-                  |
-          +-------+-------+
-          |               |
-          v               v
-       Qdrant           AI Tools
-          |
-          v
-     RAG Retrieval
-                  |
-                  v
-          Response Streaming
-                  |
-                  v
-            React UI
+             USER
+               |
+               v
+        REACT FRONTEND
+               |
+               v
+       NODE.JS + EXPRESS
+               |
+        REST API ROUTES
+               |
+        AUTHENTICATION
+               |
+               v
+       LANGGRAPH ORCHESTRATOR
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+     CODING   SEARCH  DOCUMENT
+     AGENT    AGENT    AGENT
+       |       |       |
+       +-------+-------+
+               |
+       +-------+-------+
+       |               |
+       v               v
+  PRESENTATION       VISION
+     AGENT            AGENT
+       |               |
+       +-------+-------+
+               |
+               v
+          LANGCHAIN.JS
+               |
+        +------+------+
+        |             |
+        v             v
+      QDRANT       AI TOOLS
+        |
+        v
+     RAG PIPELINE
+               |
+               v
+       STREAMING RESPONSE
+               |
+               v
+         REACT FRONTEND
 ```
-
-*Conceptual architecture; adapt it to the final implemented service boundaries.*
-
-## AI Agents Overview
-
-| Agent | Responsibility |
-|---|---|
-| General Chat Agent | Handles general conversations and queries. |
-| Coding Agent | Generates, explains, and debugs code. |
-| Web Search Agent | Searches for relevant online information. |
-| Document Agent | Processes documents and answers questions using RAG. |
-| Presentation Agent | Assists with presentation content generation. |
-| Vision Agent | Analyzes images and visual inputs. |
-
-### Agent Workflow
-
-1. User submits a query through the frontend.
-2. Express backend receives and validates the request.
-3. LangGraph orchestrator analyzes the query.
-4. The appropriate specialized agent is selected.
-5. LangChain manages model interactions and tool execution.
-6. Relevant documents are retrieved from Qdrant when required.
-7. The agent generates a response.
-8. The response is streamed back to the frontend.
 
 ## Project Structure
 
-The following is a suggested modular structure. Adjust it to match the actual repository.
+The following is a suggested structure. Update it to match the actual repository.
 
 ```text
 multi-agent-ai-assistant/
@@ -128,10 +107,10 @@ multi-agent-ai-assistant/
 │   └── src/
 │       ├── components/
 │       ├── pages/
-│       ├── hooks/
+│       ├── layouts/
 │       ├── services/
 │       ├── redux/
-│       ├── layouts/
+│       ├── hooks/
 │       └── utils/
 │
 ├── backend/
@@ -143,11 +122,15 @@ multi-agent-ai-assistant/
 │   │   ├── models/
 │   │   ├── services/
 │   │   ├── agents/
+│   │   ├── graphs/
 │   │   ├── tools/
+│   │   ├── rag/
+│   │   ├── embeddings/
 │   │   ├── utils/
 │   │   └── app.js
+│   │
 │   └── package.json
-│├── docker/
+│
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
@@ -156,34 +139,34 @@ multi-agent-ai-assistant/
 
 ### Folder Responsibilities
 
-- **frontend:** React components, pages, UI and application state.
-- **backend:** Express APIs, authentication, database operations and business logic.
-- **ai-service:** LangGraph workflows, specialized agents, RAG and AI integrations.
-- **agents:** Individual agent implementations.
-- **graphs:** Agent orchestration and workflow definitions.
-- **rag:** Document processing, embeddings and retrieval logic.
-- **tools:** Tools available to AI agents.
-- **docker:** Container configuration and deployment support.
+- **config:** Database, Redis, Qdrant and AI model configurations.
+- **controllers:** Handle incoming API requests.
+- **routes:** Define application API endpoints.
+- **middleware:** Authentication, authorization and request validation.
+- **models:** MongoDB schemas and models.
+- **services:** Application business logic and AI integrations.
+- **agents:** Specialized AI agent implementations.
+- **graphs:** LangGraph workflows and orchestration.
+- **tools:** Tools accessible to AI agents.
+- **rag:** Document ingestion, retrieval and context generation.
+- **embeddings:** Text embedding and vector processing.
+- **utils:** Shared helper functions.
 
 ## Installation and Setup
 
 ### Prerequisites
 
-Install the following before starting:
-
-- Node.js and npm
-- Python 3.10+
+- Node.js
+- npm
 - MongoDB
 - Redis
 - Qdrant
-- Docker and Docker Compose
-- Git
+- Docker (optional)
 
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
-
 cd multi-agent-ai-assistant
 ```
 
@@ -201,200 +184,154 @@ cd ../backend
 npm install
 ```
 
-### 4. Set Up AI Service
+### 4. Environment Configuration
 
-```bash
-cd ../ai-service
-
-python -m venv venv
-```
-
-Activate the virtual environment:
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-**Linux/macOS:**
-
-```bash
-source venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Configure Environment Variables
-
-Create `.env` files using `.env.example` as a reference.
-
-Example configuration:
+Create `.env` files using the provided `.env.example`.
 
 ```env
-# Backend
+# Server
 PORT=5000
+NODE_ENV=development
+
+# MongoDB
 MONGODB_URI=
+
+# Authentication
 JWT_SECRET=
+
+# Redis
 REDIS_URL=
 
-# AI Service
-AI_SERVICE_URL=
+# AI Configuration
 LLM_API_KEY=
 
-# Vector Database
+# Qdrant
 QDRANT_URL=
 QDRANT_API_KEY=
 
 # Frontend
-VITE_API_URL=
+CLIENT_URL=
 ```
 
-Use the actual variable names defined in the application. Never commit real credentials or API keys.
+Use the exact environment variable names required by your implementation.
 
 ## Running the Project
 
-Start the required services (MongoDB, Redis and Qdrant), then start each application in its respective directory.
+Start MongoDB, Redis and Qdrant before launching the application.
 
-**Frontend:**
-
-```bash
-cd frontend
-npm run dev
-```
-
-**Backend:**
+**Start Backend:**
 
 ```bash
 cd backend
 npm run dev
 ```
 
-**AI Service:**
+**Start Frontend:**
 
 ```bash
-cd ai-service
-python main.py
+cd frontend
+npm run dev
 ```
 
-The commands above assume the corresponding scripts and entry point are configured in your project.
+The frontend and backend run as separate application processes. All AI agents, LangGraph workflows, LangChain integrations, and RAG operations execute within the backend.
 
 ## Docker Deployment
 
-Build and start the configured services:
+Build and start configured containers:
 
 ```bash
 docker compose up --build
 ```
 
-Stop the containers:
+Stop containers:
 
 ```bash
 docker compose down
 ```
 
-For production deployment, configure production environment variables, persistent database storage, HTTPS, logging, monitoring and appropriate service health checks.
+Production deployment can be configured using AWS, Docker and appropriate environment-specific settings.
 
 ## Database Overview
 
-The platform uses different storage systems for different purposes.
-
-| Database / Service | Purpose |
+| Technology | Responsibility |
 |---|---|
-| MongoDB | User accounts, conversations and application data. |
-| Qdrant | Vector embeddings and semantic document retrieval. |
-| Redis | Caching and temporary data management. |
+| MongoDB | User accounts, conversations and application data |
+| Qdrant | Vector embeddings and semantic document retrieval |
+| Redis | Caching and temporary data management |
 
-The exact collections, schemas, indexes and relationships should follow the implemented database design.
+## AI Agents Overview
 
-## API Overview
-
-The backend provides REST APIs for communication between the frontend and backend.
-
-| Module | Responsibility |
+| Agent | Responsibility |
 |---|---|
-| Authentication | User registration, login and authentication. |
-| Conversations | Manage AI conversations and chat history. |
-| Agents | Submit queries to specialized AI agents. |
-| Documents | Upload and process documents. |
-| RAG | Retrieve relevant document context. |
-| Streaming | Deliver AI-generated responses. |
+| General Chat Agent | Handles general conversations and queries |
+| Coding Agent | Generates, explains and debugs code |
+| Web Search Agent | Retrieves relevant online information |
+| Document Agent | Processes files and answers document-related questions |
+| Presentation Agent | Generates structured presentation content |
+| Vision Agent | Analyzes images and visual inputs |
 
-Refer to the implemented API routes for exact endpoints, request parameters and response formats.
+## Example Workflows
 
-## Usage and Example Workflows
+### Coding Assistant
+1. User submits a coding query.
+2. LangGraph routes the request to the Coding Agent.
+3. The agent processes the request and uses configured AI tools.
+4. Generated code or explanations are streamed to the frontend.
 
-### 1. AI Coding Workflow
+### Document Question Answering
+1. User uploads a document.
+2. Backend processes the document and generates embeddings.
+3. Embeddings are stored in Qdrant.
+4. User submits a question about the document.
+5. RAG retrieves relevant context.
+6. The AI generates a context-aware response.
 
-1. Open the AI assistant.
-2. Submit a coding question.
-3. The orchestrator routes the request to the Coding Agent.
-4. The agent generates or explains the requested code.
-5. View the response in the chat interface.
-
-### 2. Document Question Answering
-
-1. Upload a document.
-2. Process the document and generate embeddings.
-3. Store embeddings in Qdrant.
-4. Ask questions related to the uploaded document.
-5. Retrieve relevant context and generate an answer.
-
-### 3. Web Search Workflow
-
-1. Submit a query requiring online information.
+### Web Search
+1. User submits a query requiring online information.
 2. The Web Search Agent is selected.
-3. Relevant information is retrieved using its configured search tool.
-4. The agent generates a response based on the retrieved information.
+3. Configured search tools retrieve relevant information.
+4. The agent generates a response.
 
-### 4. Presentation Generation
-
-1. Submit a presentation topic.
+### Presentation Generation
+1. User provides a presentation topic.
 2. The Presentation Agent processes the request.
-3. Generate structured presentation content.
-4. Review the generated output.
+3. Structured presentation content is generated.
+4. The result is returned to the user.
 
 ## Security and Best Practices
 
 - JWT-based authentication.
-- Secure password handling.
+- Secure password hashing.
 - Environment-based configuration.
+- Protected API routes.
 - Input validation and error handling.
-- Protected API endpoints.
-- Modular and reusable code.
-- Separation of application and AI logic.
-- Docker-based environment consistency.
-- Avoid exposing API keys and sensitive credentials.
+- Modular and reusable backend code.
+- Separation of agent logic and application business logic.
+- Secure API key management.
+- Docker-based deployment.
 
 ## Future Improvements
 
 - Add more specialized AI agents.
-- Implement human-in-the-loop approval workflows.
-- Improve agent evaluation and response accuracy.
-- Add long-term conversational memory.
-- Introduce advanced agent monitoring and observability.
-- Implement automated testing and CI/CD pipelines.
-- Improve scalability through independent service deployment.
-- Add support for more document formats and AI models.
+- Implement long-term conversational memory.
+- Introduce human-in-the-loop workflows.
+- Improve agent evaluation and observability.
+- Add automated testing and CI/CD.
+- Optimize retrieval accuracy and response latency.
+- Expand support for additional AI models and document formats.
 
 ## Contributing
 
-Contributions are welcome!
-
 1. Fork the repository.
-2. Create a new feature branch.
+2. Create a feature branch.
 3. Implement your changes.
-4. Test your changes.
-5. Submit a pull request with a clear description.
+4. Test your implementation.
+5. Submit a pull request.
 
 ## License
 
-This project is intended for educational and portfolio purposes. Add an appropriate open-source license, such as MIT, if you intend to distribute it under those terms.
+Specify the appropriate license for this project before publishing.
 
 ---
 
-**Built with MERN Stack, LangGraph, LangChain, and modern AI technologies.**
+**Built with JavaScript, MERN Stack, LangGraph.js, LangChain.js, and modern AI technologies.**
